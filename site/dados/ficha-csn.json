@@ -1,0 +1,588 @@
+{
+  "versao": "csn-32-v1",
+  "formulario_netlify": "maturidade-csn",
+  "regra_de_resposta": "Marque o que é verdade hoje, não o que está no plano. Na dúvida entre dois níveis, marque o menor.",
+  "pilares": [
+    {
+      "nome": "Confiar na Infraestrutura",
+      "desc": "Operar dispositivos endurecidos e uma infraestrutura resiliente que conecta, aplica política e gera telemetria."
+    },
+    {
+      "nome": "Proteger Cada Fluxo",
+      "desc": "Aplicar quatro funções conectadas — identificar e autorizar, segmentar e proteger, detectar e responder — onde quer que o tráfego passe."
+    },
+    {
+      "nome": "Assegurar Cada Experiência",
+      "desc": "Unificar a operação com gestão centralizada, operação agêntica governada e assurance contínuo."
+    }
+  ],
+  "niveis": [
+    {
+      "n": 1,
+      "nome": "Inicial",
+      "descricao": "Ad hoc, manual, sem padrão definido"
+    },
+    {
+      "n": 2,
+      "nome": "Padronizado",
+      "descricao": "Padrão definido, aplicado parcialmente"
+    },
+    {
+      "n": 3,
+      "nome": "Integrado",
+      "descricao": "Aplicado de forma consistente e integrado entre domínios"
+    },
+    {
+      "n": 4,
+      "nome": "Adaptativo",
+      "descricao": "Automatizado, validado continuamente, assistido por IA"
+    }
+  ],
+  "faixas": [
+    {
+      "nome": "Base",
+      "media_minima": "1,00",
+      "media_maxima": "1,74",
+      "abaixo_de": 1.75,
+      "foco_sugerido": "Prioridade em Confiar na Infraestrutura e Segmentar e Proteger: sustentar o parque e criar a base de segmentação."
+    },
+    {
+      "nome": "Em estruturação",
+      "media_minima": "1,75",
+      "media_maxima": "2,49",
+      "abaixo_de": 2.5,
+      "foco_sugerido": "Prioridade em Identificar e Autorizar e Segmentar e Proteger: política comum e segmentação em produção."
+    },
+    {
+      "nome": "Integrado",
+      "media_minima": "2,50",
+      "media_maxima": "3,24",
+      "abaixo_de": 3.25,
+      "foco_sugerido": "Prioridade em Detectar e Responder: inspeção do tráfego interno e contenção governada."
+    },
+    {
+      "nome": "Adaptativo",
+      "media_minima": "3,25",
+      "media_maxima": "4,00",
+      "abaixo_de": null,
+      "foco_sugerido": "Prioridade em Gestão Unificada e Operação Agêntica: observabilidade, automação governada e integração com o ecossistema."
+    }
+  ],
+  "conjuntos": [
+    {
+      "num": 1,
+      "nome": "Confiar na Infraestrutura",
+      "pilar": "Confiar na Infraestrutura",
+      "resumo": "Plataforma íntegra, resiliente e verificável, do power-on ao runtime",
+      "itens": [
+        {
+          "id": "1.1",
+          "campo": "d1_1",
+          "dimensao": "Ciclo de vida do parque (switching, wireless e roteamento)",
+          "etiqueta": "acesso sem fio",
+          "niveis": [
+            "Parte relevante do parque em EoS/EoL ou sem contrato de suporte; APs em Wi-Fi 5 ou anterior; inventário pouco confiável.",
+            "Inventário conhecido e parque majoritariamente Wi-Fi 6; plano de refresh informal, executado por demanda ou após falha.",
+            "Plano plurianual de refresh com orçamento aprovado; parque majoritariamente suportado, com Wi-Fi 6E nas áreas de maior densidade.",
+            "Refresh contínuo orientado por dados (PSIRT, EoX, densidade e capacidade), com Wi-Fi 7 em produção nas áreas críticas."
+          ]
+        },
+        {
+          "id": "1.2",
+          "campo": "d1_2",
+          "dimensao": "Capacidade de PoE para Wi-Fi 7",
+          "etiqueta": "acesso sem fio",
+          "niveis": [
+            "Switches entregam apenas PoE (802.3af, 15,4 W); não conhecemos o orçamento de potência disponível por switch.",
+            "PoE+ (802.3at, 30 W) disponível, mas o orçamento de potência do switch limita quantas portas podem operar em carga plena.",
+            "802.3bt Tipo 3 (60 W) ou UPOE no acesso, com orçamento de potência dimensionado para todos os APs simultâneos.",
+            "802.3bt Tipo 4 (90 W) com fonte redundante e monitoramento de consumo por porta; AP Wi-Fi 7 tri-banda opera em potência plena."
+          ]
+        },
+        {
+          "id": "1.3",
+          "campo": "d1_3",
+          "dimensao": "Velocidade da porta de acesso e cabeamento",
+          "etiqueta": "acesso sem fio",
+          "niveis": [
+            "Portas de acesso a 1 Gbps sobre Cat5e; uplinks do switch de acesso também a 1 Gbps.",
+            "Portas de 1 Gbps com pontos mGig instalados apenas sob demanda; cabeamento misto e não documentado.",
+            "mGig (2.5/5 Gbps) nas portas que atendem APs e uplinks de no mínimo 10 Gbps no acesso.",
+            "mGig de 5/10 Gbps nas portas de AP, cabeamento Cat6A e uplinks dimensionados para o tráfego agregado do Wi-Fi 7."
+          ]
+        },
+        {
+          "id": "1.4",
+          "campo": "d1_4",
+          "dimensao": "Integridade e confiança da plataforma",
+          "etiqueta": "",
+          "niveis": [
+            "Não há verificação de integridade; não sabemos se o firmware em produção é legítimo.",
+            "Equipamentos novos têm secure boot e imagem assinada, mas isso não é exigido nem verificado.",
+            "Secure boot, imagem assinada e identidade única de dispositivo exigidos em compra e verificados na entrada.",
+            "Integridade verificada continuamente em runtime, com alerta e resposta automatizados."
+          ]
+        },
+        {
+          "id": "1.5",
+          "campo": "d1_5",
+          "dimensao": "Criptografia do tráfego em trânsito",
+          "etiqueta": "",
+          "niveis": [
+            "Tráfego interno do campus trafega em claro, tanto entre switches quanto nas portas de acesso.",
+            "Criptografia apenas nos enlaces WAN e Internet (IPsec/TLS); nada dentro do campus.",
+            "MACsec ativo nos enlaces entre switches (core–distribuição, interprédios, DC); portas de acesso ainda em claro.",
+            "MACsec também do endpoint até o switch de acesso (MKA junto com 802.1X) nas áreas críticas, com chaves e políticas gerenciadas de forma centralizada."
+          ]
+        },
+        {
+          "id": "1.6",
+          "campo": "d1_6",
+          "dimensao": "Hardening e configuração segura",
+          "etiqueta": "",
+          "niveis": [
+            "Telnet, HTTP server, TFTP e cifras legadas ainda em uso; não há baseline de hardening.",
+            "Baseline de hardening documentado e aplicado apenas em equipamentos novos.",
+            "Baseline aplicado em todo o parque, com verificação periódica de conformidade.",
+            "Conformidade verificada automaticamente e desvios corrigidos por automação; preparado para o 'secure by default' do IOS XE 26.1+."
+          ]
+        },
+        {
+          "id": "1.7",
+          "campo": "d1_7",
+          "dimensao": "Janela de exposição a vulnerabilidades",
+          "etiqueta": "exposição e IA",
+          "niveis": [
+            "Não medimos o tempo entre a divulgação de uma CVE crítica e a mitigação; atualizamos quando é possível.",
+            "Avaliamos caso a caso, e a mitigação depende da próxima janela de manutenção — tipicamente meses.",
+            "Processo definido com prazo por criticidade; correção aplicada em semanas, com SMU quando disponível.",
+            "Janela medida em dias, com controle compensatório aplicado enquanto a correção definitiva não entra, sem reboot e sem upgrade emergencial."
+          ]
+        },
+        {
+          "id": "1.8",
+          "campo": "d1_8",
+          "dimensao": "Prontidão criptográfica pós-quântica",
+          "etiqueta": "",
+          "niveis": [
+            "O tema não foi avaliado; não sabemos onde há criptografia na rede nem quais algoritmos estão em uso.",
+            "O risco de \"colete agora, decifre depois\" é conhecido, mas não há inventário criptográfico nem plano.",
+            "Usos de criptografia na rede inventariados (IPsec, MACsec, SSH e TLS de gestão, certificados) e suporte a algoritmos pós-quânticos exigido nas compras novas.",
+            "Roadmap de migração priorizado pela criticidade e pela vida útil dos dados, piloto de troca de chaves híbrida ou pós-quântica (como ML-KEM) nos enlaces críticos e agilidade criptográfica verificada no parque."
+          ]
+        }
+      ]
+    },
+    {
+      "num": 2,
+      "nome": "Identificar e Autorizar",
+      "pilar": "Proteger Cada Fluxo",
+      "resumo": "Descobrir, classificar e conceder o mínimo acesso a pessoas, coisas e agentes",
+      "itens": [
+        {
+          "id": "2.1",
+          "campo": "d2_1",
+          "dimensao": "Identidade de usuários e dispositivos",
+          "etiqueta": "",
+          "niveis": [
+            "Acesso liberado por porta ou SSID, sem autenticação (ou apenas com senha compartilhada).",
+            "802.1X em parte do ambiente; MAB usado amplamente e sem controle.",
+            "802.1X com certificado para o corporativo; onboarding definido para BYOD e visitantes.",
+            "Identidade contínua: certificado, postura e contexto reavaliados durante a sessão."
+          ]
+        },
+        {
+          "id": "2.2",
+          "campo": "d2_2",
+          "dimensao": "Segurança do Wi-Fi corporativo",
+          "etiqueta": "acesso sem fio",
+          "niveis": [
+            "WPA2-Personal (senha compartilhada) no SSID corporativo, ou WEP/WPA legado ainda ativo em algum ponto.",
+            "WPA2-Enterprise (802.1X) no corporativo, sem WPA3 e sem PMF exigido.",
+            "WPA3-Enterprise habilitado em modo de transição, com PMF exigido; WPA2 mantido apenas para dispositivos legados identificados.",
+            "WPA3-Enterprise em todo o corporativo, sem modo de transição, com 192-bit nos SSIDs de maior criticidade."
+          ]
+        },
+        {
+          "id": "2.3",
+          "campo": "d2_3",
+          "dimensao": "Acesso de visitantes e de dispositivos sem fio não corporativos",
+          "etiqueta": "acesso sem fio",
+          "niveis": [
+            "Rede de visitantes com senha compartilhada divulgada na recepção, sem isolamento efetivo do corporativo.",
+            "Portal de visitantes com autorregistro e isolamento por VLAN.",
+            "Portal patrocinado para visitantes e OWE/Enhanced Open na rede aberta; IoT sem fio com credencial individual (iPSK) em vez de senha única.",
+            "Onboarding por identidade para visitante, BYOD e IoT, com prazo de validade, revogação e trilha de auditoria."
+          ]
+        },
+        {
+          "id": "2.4",
+          "campo": "d2_4",
+          "dimensao": "Perfilamento e visibilidade de endpoints",
+          "etiqueta": "",
+          "niveis": [
+            "Não sabemos com precisão o que está conectado à rede.",
+            "Inventário parcial, levantado manualmente e desatualizado.",
+            "Perfilamento automático (tipo, SO, fabricante) alimentando decisões de política.",
+            "Perfilamento enriquecido por telemetria e IA, com atribuição automática de grupo."
+          ]
+        },
+        {
+          "id": "2.5",
+          "campo": "d2_5",
+          "dimensao": "Identidade e política para agentes de IA",
+          "etiqueta": "exposição e IA",
+          "niveis": [
+            "Não tratamos agentes de IA como entidades de rede; usam credencial de usuário ou conta de serviço genérica.",
+            "O tema foi levantado internamente, mas não há política definida nem inventário de agentes.",
+            "Agentes e serviços de IA têm identidade própria, grupo e política de acesso distintos dos usuários.",
+            "Política específica por agente, com escopo mínimo por tarefa, telemetria dedicada e revisão periódica."
+          ]
+        },
+        {
+          "id": "2.6",
+          "campo": "d2_6",
+          "dimensao": "Acesso seguro a SaaS e à internet (usuário remoto e híbrido)",
+          "etiqueta": "",
+          "niveis": [
+            "Usuário remoto entra por VPN para depois sair pela internet corporativa; acesso a SaaS sem inspeção e sem política.",
+            "VPN de acesso remoto com split tunnel definido; filtro de internet apenas na saída do escritório.",
+            "Serviço de segurança em nuvem (SWG, CASB, DNS) aplicado a usuário remoto e de escritório, com política única para os dois.",
+            "Acesso por aplicação (ZTNA) em vez de acesso à rede, com a mesma identidade e o mesmo grupo usados no campus, e telemetria unificada."
+          ]
+        }
+      ]
+    },
+    {
+      "num": 3,
+      "nome": "Segmentar e Proteger",
+      "pilar": "Proteger Cada Fluxo",
+      "resumo": "Traduzir identidade e intenção de negócio em alcance mínimo entre domínios",
+      "itens": [
+        {
+          "id": "3.1",
+          "campo": "d3_1",
+          "dimensao": "Macro-segmentação",
+          "etiqueta": "",
+          "niveis": [
+            "Rede essencialmente plana; separação apenas por VLAN e ACL mantidas manualmente.",
+            "VRFs ou zonas definidas para alguns domínios (visitantes, OT, terceiros).",
+            "Macro-segmentação consistente por VRF/VN em campus e filiais, com política de trânsito definida.",
+            "Macro-segmentação estendida de forma automatizada e uniforme a campus, WAN, DC e nuvem."
+          ]
+        },
+        {
+          "id": "3.2",
+          "campo": "d3_2",
+          "dimensao": "Micro-segmentação (política por grupo)",
+          "etiqueta": "",
+          "niveis": [
+            "Inexistente; todo controle é baseado em IP ou sub-rede.",
+            "Piloto de grupos (SGT) em uma área ou caso de uso isolado.",
+            "Política baseada em grupo em produção no acesso com e sem fio, independente de endereçamento.",
+            "Política por grupo propagada e aplicada fim a fim (campus, WAN, DC, nuvem, firewall), com revisão contínua."
+          ]
+        },
+        {
+          "id": "3.3",
+          "campo": "d3_3",
+          "dimensao": "Automação do overlay / fabric",
+          "etiqueta": "",
+          "niveis": [
+            "Configuração manual, caixa a caixa.",
+            "Scripts e templates locais, mantidos por poucas pessoas.",
+            "Fabric/overlay orquestrado por controlador (on-premises ou nuvem) em parte dos sites.",
+            "Design padronizado replicado por automação em todos os sites, com validação antes da mudança."
+          ]
+        },
+        {
+          "id": "3.4",
+          "campo": "d3_4",
+          "dimensao": "Contenção de movimento lateral (IoT/OT)",
+          "etiqueta": "",
+          "niveis": [
+            "Dispositivos IoT/OT na mesma rede dos usuários; sem visibilidade do inventário.",
+            "IoT/OT em VLAN separada, sem política entre grupos.",
+            "IoT/OT identificado, agrupado e com política de mínimo privilégio aplicada.",
+            "Contenção automática diante de comportamento anômalo, integrada entre NetOps, SecOps e OT."
+          ]
+        },
+        {
+          "id": "3.5",
+          "campo": "d3_5",
+          "dimensao": "Segmentação do ambiente sem fio",
+          "etiqueta": "acesso sem fio",
+          "niveis": [
+            "Todos os dispositivos sem fio no mesmo SSID e na mesma VLAN dos usuários corporativos.",
+            "SSIDs separados para corporativo, visitantes e IoT, mapeados em VLANs distintas.",
+            "Dispositivos sem fio recebem grupo e política por identidade, independentemente do SSID em que se associam.",
+            "Política única aplicada ao usuário com e sem fio, com contenção automática de dispositivo sem fio anômalo."
+          ]
+        },
+        {
+          "id": "3.6",
+          "campo": "d3_6",
+          "dimensao": "Política comum e enforcement distribuído",
+          "etiqueta": "",
+          "niveis": [
+            "Políticas isoladas por equipamento e por equipe, sem visão comum.",
+            "Política de rede e de firewall definidas separadamente, com regras sobrepostas.",
+            "Política escrita uma vez e aplicada em rede e firewall; grupos compartilhados entre NetOps e SecOps.",
+            "Política baseada em intenção, aplicada em múltiplos pontos (switch, firewall, nuvem, SSE) e adaptada dinamicamente."
+          ]
+        }
+      ]
+    },
+    {
+      "num": 4,
+      "nome": "Detectar e Responder",
+      "pilar": "Proteger Cada Fluxo",
+      "resumo": "Enxergar o comportamento anômalo e conter perto do fluxo afetado",
+      "itens": [
+        {
+          "id": "4.1",
+          "campo": "d4_1",
+          "dimensao": "Inspeção e detecção no tráfego interno",
+          "etiqueta": "",
+          "niveis": [
+            "Apenas firewall de borda; o tráfego interno não é inspecionado.",
+            "Firewall interno em alguns segmentos; logs coletados, mas sem correlação.",
+            "Telemetria de fluxo da rede analisada (NDR) nos caminhos relevantes, com linha de base de comportamento.",
+            "Detecção comportamental correlacionada entre rede, endpoint e nuvem, com inteligência de ameaças aplicada."
+          ]
+        },
+        {
+          "id": "4.2",
+          "campo": "d4_2",
+          "dimensao": "Visibilidade do tráfego criptografado",
+          "etiqueta": "",
+          "niveis": [
+            "O tráfego criptografado é ponto cego; não há como avaliar o que trafega dentro dele.",
+            "Inspeção com quebra de TLS em pontos isolados, com exceções amplas e sem cobertura do tráfego interno.",
+            "Análise de tráfego criptografado sem descriptografar (ETA / Encrypted Visibility Engine) nos pontos principais, alimentando a detecção.",
+            "Visibilidade do tráfego criptografado combinada com identidade e grupo, correlacionada no SOC e usada na resposta."
+          ]
+        },
+        {
+          "id": "4.3",
+          "campo": "d4_3",
+          "dimensao": "Telemetria para SOC / SIEM",
+          "etiqueta": "",
+          "niveis": [
+            "A rede não envia telemetria para o SOC ou SIEM.",
+            "Syslog bruto enviado, mas pouco utilizado nas investigações.",
+            "Fluxos, identidade e contexto de grupo disponíveis no SIEM e usados em investigações.",
+            "Investigação cruzada entre rede, endpoint e nuvem, com playbooks de resposta automatizados."
+          ]
+        },
+        {
+          "id": "4.4",
+          "campo": "d4_4",
+          "dimensao": "Contenção e resposta governada",
+          "etiqueta": "",
+          "niveis": [
+            "Resposta manual, caso a caso; conter um dispositivo depende de alguém desconectar porta ou cabo.",
+            "Procedimento documentado, executado à mão, sem integração entre as ferramentas de rede e de segurança.",
+            "Contenção acionada a partir da detecção (quarentena, mudança de grupo), com registro do que foi feito.",
+            "Resposta governada: ação automatizada com aprovação definida, escopo delimitado, reversível e auditável, preservando o serviço essencial."
+          ]
+        }
+      ]
+    },
+    {
+      "num": 5,
+      "nome": "Gestão Unificada e Operação Agêntica",
+      "pilar": "Assegurar Cada Experiência",
+      "resumo": "Um modelo operacional com assurance, automação e ação governada",
+      "itens": [
+        {
+          "id": "5.1",
+          "campo": "d5_1",
+          "dimensao": "Modelo operacional e consoles",
+          "etiqueta": "",
+          "niveis": [
+            "Muitas ferramentas desconectadas; a CLI é a principal interface de operação.",
+            "Consoles separados por domínio (LAN, WLAN, WAN, segurança), sem visão comum.",
+            "Modelo de gestão definido (nuvem, on-premises ou programável) com visão consolidada.",
+            "Visão global única entre ambientes, com SSO e contexto compartilhado entre as equipes."
+          ]
+        },
+        {
+          "id": "5.2",
+          "campo": "d5_2",
+          "dimensao": "Automação e programabilidade",
+          "etiqueta": "",
+          "niveis": [
+            "Tudo manual, caixa a caixa; mudanças sem padrão e sem rollback previsto.",
+            "Templates e golden config em parte do ambiente; scripts individuais, não versionados.",
+            "Provisionamento automatizado (PnP/ZTP) e mudanças por template com verificação e rollback; automação versionada em repositório (Ansible, Terraform ou equivalente).",
+            "Rede tratada como código: intenção descrita em repositório, pipeline de validação antes da produção e reconciliação automática de desvio."
+          ]
+        },
+        {
+          "id": "5.3",
+          "campo": "d5_3",
+          "dimensao": "Assurance e experiência do usuário",
+          "etiqueta": "",
+          "niveis": [
+            "Monitoramento por ping/SNMP; os problemas chegam pelo usuário.",
+            "Dashboards de disponibilidade por domínio, sem correlação.",
+            "Saúde de cliente, dispositivo, enlace e aplicação em visão unificada.",
+            "Causa raiz assistida por IA, com recomendação e execução de correção; MTTR medido e em queda."
+          ]
+        },
+        {
+          "id": "5.4",
+          "campo": "d5_4",
+          "dimensao": "Projeto de RF e gestão do espectro",
+          "etiqueta": "acesso sem fio",
+          "niveis": [
+            "APs instalados por conveniência de infraestrutura; nunca houve site survey.",
+            "Site survey feito na implantação inicial e nunca revisto; canal e potência no automático padrão.",
+            "Projeto de RF por área, com 6 GHz habilitado onde aplicável e revisão periódica de cobertura e capacidade.",
+            "Otimização contínua de RF assistida por IA, com análise de interferência e validação da experiência antes e depois de cada mudança."
+          ]
+        },
+        {
+          "id": "5.5",
+          "campo": "d5_5",
+          "dimensao": "Gestão de software e conformidade",
+          "etiqueta": "",
+          "niveis": [
+            "Atualizações reativas, normalmente após incidente.",
+            "Janelas de atualização esparsas; PSIRT tratado caso a caso.",
+            "Gestão de imagens com versão padrão por site; PSIRT e EoX acompanhados periodicamente.",
+            "Atualização com impacto mínimo (ISSU/XFSU); conformidade de configuração e licenças verificada continuamente."
+          ]
+        },
+        {
+          "id": "5.6",
+          "campo": "d5_6",
+          "dimensao": "Operação assistida por agentes",
+          "etiqueta": "exposição e IA",
+          "niveis": [
+            "Nenhum uso de IA na operação; diagnóstico e mudança dependem inteiramente de conhecimento individual.",
+            "Uso pontual de assistentes genéricos, fora das ferramentas de rede e sem acesso aos dados do ambiente.",
+            "Assistente integrado à plataforma de gestão, consultando dados reais do ambiente para diagnóstico e geração de configuração, com validação humana antes de aplicar.",
+            "Agentes com acesso a múltiplas fontes via API ou MCP, executando fluxos de diagnóstico e correção com aprovação explícita, escopo delimitado e trilha de auditoria de cada ação."
+          ]
+        },
+        {
+          "id": "5.7",
+          "campo": "d5_7",
+          "dimensao": "Observabilidade fim a fim (redes de terceiros)",
+          "etiqueta": "",
+          "niveis": [
+            "Sem visibilidade além do perímetro; a causa é atribuída à operadora ou ao provedor sem evidência.",
+            "Testes pontuais, feitos apenas quando há reclamação e a partir de um ponto único.",
+            "Monitoramento contínuo de caminho e experiência para SaaS e aplicações críticas, a partir dos sites e do dispositivo do usuário remoto.",
+            "Visão correlacionada entre rede interna, internet e SaaS, com evidência de responsabilidade por trecho usada na gestão de fornecedores e SLAs."
+          ]
+        },
+        {
+          "id": "5.8",
+          "campo": "d5_8",
+          "dimensao": "Integração com ITSM, CMDB e automação por API",
+          "etiqueta": "",
+          "niveis": [
+            "Inventário mantido em planilha e nenhum uso de API na operação de rede.",
+            "CMDB alimentado manualmente e uso pontual de API, por iniciativa individual e sem documentação.",
+            "Inventário e mudanças sincronizados com ITSM/CMDB, com APIs usadas em integrações mantidas (IPAM/DNS, projeto de Wi-Fi, localização).",
+            "Incidentes abertos, enriquecidos e encerrados automaticamente com contexto de rede; ecossistema versionado (Terraform/Ansible) com governança."
+          ]
+        }
+      ]
+    }
+  ],
+  "percepcao": [
+    {
+      "campo": "p_janela_cve",
+      "pergunta": "Quanto tempo hoje entre o anúncio de uma CVE crítica de infraestrutura e a mitigação efetiva no seu parque?",
+      "opcoes": [
+        "Dias",
+        "Semanas",
+        "Meses",
+        "Não medimos"
+      ]
+    },
+    {
+      "campo": "p_limitador",
+      "pergunta": "O que mais limita essa velocidade?",
+      "opcoes": [
+        "Janela de manutenção",
+        "Processo de mudança",
+        "Risco de indisponibilidade",
+        "Equipe",
+        "Não é prioridade"
+      ]
+    },
+    {
+      "campo": "p_ia_exploracao",
+      "pergunta": "Na sua percepção, ferramentas de IA reduziram o tempo entre a divulgação de uma vulnerabilidade e a tentativa de exploração?",
+      "opcoes": [
+        "Reduziu muito",
+        "Reduziu um pouco",
+        "Não mudou",
+        "Não avaliamos"
+      ]
+    },
+    {
+      "campo": "p_controle_sem_reboot",
+      "pergunta": "Um controle que bloqueia a exploração no próprio equipamento, sem reboot e sem upgrade, até a correção definitiva entrar — resolveria um problema real hoje?",
+      "opcoes": [
+        "Sim, prioridade alta",
+        "Sim, sem prioridade",
+        "Preciso entender melhor",
+        "Não"
+      ]
+    },
+    {
+      "campo": "p_quem_decide",
+      "pergunta": "Quem decidiria sobre isso na sua empresa?",
+      "opcoes": [
+        "Redes",
+        "Segurança",
+        "Decisão conjunta",
+        "Comitê de mudança"
+      ]
+    }
+  ],
+  "opcoes": {
+    "area": [
+      "Redes",
+      "Segurança",
+      "Infraestrutura / TI",
+      "Operações",
+      "Outra"
+    ],
+    "driver": [
+      "LGPD",
+      "Res. CMN 4.893 (financeiro)",
+      "ANEEL / ONS (energia)",
+      "Anatel Res. 740 (telecom)",
+      "PNCiber (governo)",
+      "PCI-DSS",
+      "ISO 27001 / NIST CSF",
+      "Auditoria interna",
+      "Outro"
+    ],
+    "orcamento": [
+      "Já aprovado",
+      "Em aprovação este ano",
+      "Próximo ciclo",
+      "Sem previsão"
+    ],
+    "quer_avaliacao": [
+      "Sim",
+      "Talvez",
+      "Não"
+    ],
+    "time_por_parametro": {
+      "redes": "Redes",
+      "seguranca": "Segurança",
+      "seg": "Segurança",
+      "ti": "Infraestrutura / TI",
+      "ops": "Operações"
+    }
+  }
+}

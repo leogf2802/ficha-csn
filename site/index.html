@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#050B16">
+<title>Monte a sua rede segura · Ficha de Maturidade Secure Networking</title>
+<link rel="preload" href="assets/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<!-- Cópia EXATA do formulário oculto que o Netlify usa para registrar o formulário 'maturidade-csn'.
+     Cole este bloco, sem alterar nada, dentro do <body> de site/index.html.
+     Renomear, remover ou acrescentar campos faz o Netlify rejeitar os envios em silêncio. -->
+<form name="maturidade-csn" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input name="bot-field">
+  <input type="text" name="empresa">
+  <input type="text" name="subject">
+  <input type="text" name="evento">
+  <input type="text" name="trilho">
+  <input type="text" name="time">
+  <input type="text" name="nome">
+  <input type="text" name="media_c1">
+  <input type="text" name="media_c2">
+  <input type="text" name="media_c3">
+  <input type="text" name="media_c4">
+  <input type="text" name="media_c5">
+  <input type="text" name="media_geral">
+  <input type="text" name="faixa">
+  <input type="text" name="ponto_entrada">
+  <input type="text" name="d1_1">
+  <input type="text" name="d1_2">
+  <input type="text" name="d1_3">
+  <input type="text" name="d1_4">
+  <input type="text" name="d1_5">
+  <input type="text" name="d1_6">
+  <input type="text" name="d1_7">
+  <input type="text" name="d1_8">
+  <input type="text" name="d2_1">
+  <input type="text" name="d2_2">
+  <input type="text" name="d2_3">
+  <input type="text" name="d2_4">
+  <input type="text" name="d2_5">
+  <input type="text" name="d2_6">
+  <input type="text" name="d3_1">
+  <input type="text" name="d3_2">
+  <input type="text" name="d3_3">
+  <input type="text" name="d3_4">
+  <input type="text" name="d3_5">
+  <input type="text" name="d3_6">
+  <input type="text" name="d4_1">
+  <input type="text" name="d4_2">
+  <input type="text" name="d4_3">
+  <input type="text" name="d4_4">
+  <input type="text" name="d5_1">
+  <input type="text" name="d5_2">
+  <input type="text" name="d5_3">
+  <input type="text" name="d5_4">
+  <input type="text" name="d5_5">
+  <input type="text" name="d5_6">
+  <input type="text" name="d5_7">
+  <input type="text" name="d5_8">
+  <input type="text" name="p_janela_cve">
+  <input type="text" name="p_limitador">
+  <input type="text" name="p_ia_exploracao">
+  <input type="text" name="p_controle_sem_reboot">
+  <input type="text" name="p_quem_decide">
+  <input type="text" name="driver">
+  <input type="text" name="orcamento">
+  <input type="text" name="quer_avaliacao">
+  <input type="text" name="participantes">
+  <input type="text" name="area">
+  <input type="text" name="consentimento">
+  <input type="text" name="versao">
+  <input type="text" name="enviado_em">
+  <input type="email" name="email">
+  <textarea name="lacunas"></textarea>
+  <textarea name="observacoes"></textarea>
+</form>
+
+<a class="skip" href="#main">Pular para o conteúdo</a>
+
+<div id="demo-banner" class="demo-banner" hidden>MODO DEMO — nada será enviado</div>
+
+<header class="top">
+  <div class="brand">
+    <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="13" width="20" height="7" rx="1.5"/><path d="M6 16.5h1M9 16.5h1M12 16.5h1M15 16.5h1"/><path d="M12 13V8"/><circle cx="12" cy="6" r="2"/></svg>
+    <span><strong>Monte a sua rede segura</strong><span class="brand-sub"> · Ficha de Maturidade Secure Networking</span></span>
+  </div>
+  <div class="top-right">
+    <button id="b-help" class="icon-btn" type="button" aria-label="Atalhos de teclado (tecla ?)" aria-haspopup="dialog">?</button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- 1. Boot -->
+  <section id="s-boot" class="screen" aria-labelledby="boot-title">
+    <div id="term" class="term glass" tabindex="0" role="group" aria-label="Terminal de abertura. Pressione Enter para começar.">
+      <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>console · 9600 8N1</span></div>
+      <pre id="term-out" class="term-out" aria-hidden="true"></pre>
+      <div class="term-prompt" aria-hidden="true"><span class="ps">sna#</span> <span id="term-buf"></span><span class="cursor"></span></div>
+    </div>
+    <p id="boot-sr" class="sr-only"></p>
+
+    <h1 id="boot-title" class="hero">Onde a sua rede está hoje</h1>
+    <div id="ctx" class="ctx"></div>
+
+    <ul class="notices">
+      <li class="glass"><span class="n-k">Tempo</span><span id="n-tempo"></span></li>
+      <li class="glass"><span class="n-k">Sigilo</span><span>As respostas individuais não são mostradas a outras empresas. O grupo vê só o comparativo anônimo.</span></li>
+      <li class="glass"><span class="n-k">Como responder</span><span id="n-regra"></span></li>
+      <li class="glass"><span class="n-k">Interrupção</span><span>Pode fechar e voltar depois: o progresso fica salvo neste navegador.</span></li>
+    </ul>
+    <div class="actions">
+      <button id="b-start" class="btn primary" type="button">Começar <kbd>Enter</kbd></button>
+    </div>
+  </section>
+
+  <!-- 2. Identificação -->
+  <section id="s-id" class="screen" aria-labelledby="id-title">
+    <form id="f-id" class="glass panel" novalidate>
+      <p class="eyebrow">Passo 1 de 4 · Configuração inicial do equipamento</p>
+      <h2 id="id-title" tabindex="-1">Quem está respondendo</h2>
+      <p class="lead">Só a empresa é obrigatória. O resto ajuda a equipe do workshop a preparar a conversa.</p>
+      <div class="field">
+        <label for="f-emp">Empresa <span class="req">(obrigatório)</span></label>
+        <span class="cli" aria-hidden="true">switch(config)# hostname</span>
+        <input id="f-emp" type="text" autocomplete="organization" required aria-required="true" aria-describedby="f-emp-err">
+        <p id="f-emp-err" class="err-msg" hidden>Preencha o nome da empresa para continuar.</p>
+      </div>
+      <div class="field">
+        <label for="f-nome">Nome e cargo <span class="opt">(opcional)</span></label>
+        <span class="cli" aria-hidden="true">switch(config)# username</span>
+        <input id="f-nome" type="text" autocomplete="name" placeholder="Ex.: Ana Souza, Gerente de Redes">
+      </div>
+      <div class="field">
+        <label for="f-mail">E-mail <span class="opt">(opcional)</span></label>
+        <span class="cli" aria-hidden="true">switch(config)# contact</span>
+        <input id="f-mail" type="email" autocomplete="email" inputmode="email">
+      </div>
+      <div class="field">
+        <label for="f-area">Área <span class="opt">(opcional)</span></label>
+        <span class="cli" aria-hidden="true">switch(config)# domain</span>
+        <select id="f-area"><option value="">Selecione</option></select>
+      </div>
+    </form>
+  </section>
+
+  <!-- 3. Perguntas -->
+  <section id="s-quiz" class="screen" aria-labelledby="q-dim">
+    <div id="panel" class="faceplate glass">
+      <div class="fp-head">
+        <span class="fp-model" aria-hidden="true">SNA-32P</span>
+        <span id="fp-count" class="fp-count"></span>
+        <span id="fp-msg" class="fp-msg" aria-hidden="true"></span>
+        <button id="b-jump" class="link-btn" type="button" aria-haspopup="dialog">Ir para…</button>
+      </div>
+      <div id="ports" class="ports" role="group" aria-label="Painel de portas: uma porta por dimensão"></div>
+    </div>
+
+    <div class="quiz-grid">
+      <aside class="topo-side">
+        <details id="topo-det" class="glass topo-det">
+          <summary>Topologia da rede</summary>
+          <div class="topo-box" data-topo></div>
+        </details>
+      </aside>
+
+      <article id="qcard" class="qcard glass">
+        <p id="q-layer" class="eyebrow"></p>
+        <div class="q-head">
+          <span id="q-id" class="q-id"></span>
+          <h2 id="q-dim" tabindex="-1"></h2>
+        </div>
+        <div id="q-tag"></div>
+        <p class="rule"><span class="rule-k">Regra de resposta</span> <span id="q-regra"></span></p>
+        <div id="ladder" class="ladder" role="group" aria-labelledby="q-dim"></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 4. Percepção -->
+  <section id="s-perc" class="screen" aria-labelledby="perc-title">
+    <div class="glass panel brief">
+      <p class="eyebrow">Passo 3 de 4 · Briefing de ameaças</p>
+      <h2 id="perc-title" tabindex="-1">Briefing de inteligência</h2>
+      <p class="stamp">Percepção · esta parte não tem nota e não entra nas médias</p>
+      <div id="perc"></div>
+    </div>
+  </section>
+
+  <!-- 5. Prioridades e envio -->
+  <section id="s-close" class="screen" aria-labelledby="close-title">
+    <form id="f-fim" class="glass panel" novalidate>
+      <p class="eyebrow">Passo 4 de 4 · Prioridades</p>
+      <h2 id="close-title" tabindex="-1">Prioridades e envio</h2>
+      <div class="field">
+        <label for="f-lac">As três lacunas mais críticas hoje</label>
+        <textarea id="f-lac" rows="4" placeholder="1.&#10;2.&#10;3."></textarea>
+      </div>
+      <div class="field">
+        <label for="f-drv">Driver regulatório principal</label>
+        <select id="f-drv"><option value="">Selecione</option></select>
+      </div>
+      <fieldset class="field">
+        <legend>Horizonte de orçamento</legend>
+        <div id="f-orc" class="chips"></div>
+      </fieldset>
+      <fieldset class="field">
+        <legend>Interesse na avaliação de 3 horas</legend>
+        <div id="f-quer" class="chips"></div>
+      </fieldset>
+      <div class="field">
+        <label for="f-quem">Quem deveria participar da avaliação</label>
+        <input id="f-quem" type="text" placeholder="Ex.: Redes, Segurança, Operações">
+      </div>
+      <div class="field">
+        <label for="f-obs">Observações</label>
+        <textarea id="f-obs" rows="3"></textarea>
+      </div>
+      <div class="consent">
+        <label class="check"><input id="f-ok" type="checkbox"> <span data-consent></span></label>
+        <p class="fine" data-consent-fine></p>
+      </div>
+      <div class="actions">
+        <button id="b-finish" class="btn primary" type="button">Ver resultado</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- 6. Resultado -->
+  <section id="s-res" class="screen" aria-labelledby="res-title">
+    <div class="res-head">
+      <p class="eyebrow">Health dashboard · autoavaliação</p>
+      <h2 id="res-title" tabindex="-1"></h2>
+      <p id="res-ctx" class="muted"></p>
+    </div>
+
+    <div class="res-grid">
+      <div class="glass res-hero">
+        <p class="k">Média geral</p>
+        <p id="r-media" class="big num"></p>
+        <p class="k">Faixa</p>
+        <p id="r-faixa" class="faixa"></p>
+        <p id="r-n" class="muted small"></p>
+      </div>
+
+      <div class="glass res-gauges">
+        <p class="k">Média por conjunto <span class="muted">(escala de 1 a 4)</span></p>
+        <div id="r-gauges" class="gauges"></div>
+      </div>
+
+      <div class="glass res-topo">
+        <p class="k">Ponto de entrada</p>
+        <p id="r-entry" class="entry-name"></p>
+        <p id="r-foco" class="foco"></p>
+        <div class="topo-box" data-topo></div>
+      </div>
+
+      <div class="glass res-ach">
+        <p class="k">Conquistas <span class="muted">(por zona concluída)</span></p>
+        <ul id="r-ach" class="ach"></ul>
+      </div>
+
+      <div id="sendbox" class="glass sendbox" aria-live="polite"></div>
+    </div>
+
+    <div class="actions res-actions">
+      <button id="b-copy" class="btn" type="button">Copiar resumo</button>
+      <button id="b-dl" class="btn" type="button">Baixar resumo</button>
+      <button id="b-print" class="btn" type="button">Imprimir</button>
+      <button id="b-reset" class="btn ghost" type="button">Recomeçar</button>
+    </div>
+  </section>
+
+  <p id="loading" class="loading">Carregando a ficha…</p>
+</main>
+
+<nav id="nav" class="nav" aria-label="Navegação" hidden>
+  <button id="b-prev" class="btn" type="button"><span aria-hidden="true">←</span> Voltar</button>
+  <span id="b-count" class="nav-count"></span>
+  <button id="b-next" class="btn primary" type="button">Avançar <span aria-hidden="true">→</span></button>
+</nav>
+
+<div id="zone" class="zone" hidden role="dialog" aria-modal="true" aria-labelledby="zone-title">
+  <div class="zone-card glass">
+    <div id="zone-ico" class="zone-ico" aria-hidden="true"></div>
+    <p id="zone-micro" class="eyebrow"></p>
+    <h2 id="zone-title"></h2>
+    <p class="ach-k">Conquista desbloqueada</p>
+    <p id="zone-ach" class="ach-name"></p>
+    <p class="muted small">Toque ou pressione qualquer tecla para continuar</p>
+  </div>
+</div>
+
+<dialog id="help" class="dlg" aria-labelledby="help-title">
+  <h2 id="help-title">Atalhos</h2>
+  <dl class="keys">
+    <dt><kbd>1</kbd>–<kbd>4</kbd></dt><dd>Respondem a pergunta com o nível</dd>
+    <dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Voltam ou avançam</dd>
+    <dt><kbd>Enter</kbd></dt><dd>Confirma e avança</dd>
+    <dt><kbd>?</kbd></dt><dd>Abre esta ajuda</dd>
+    <dt><kbd>Esc</kbd></dt><dd>Fecha janelas</dd>
+  </dl>
+  <form method="dialog"><button class="btn primary" type="submit">Fechar</button></form>
+</dialog>
+
+<dialog id="jump" class="dlg" aria-labelledby="jump-title">
+  <h2 id="jump-title">Ir para uma dimensão</h2>
+  <div id="jump-list" class="jump-list"></div>
+  <form method="dialog"><button class="btn" type="submit">Fechar</button></form>
+</dialog>
+
+<div id="live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js" defer></script>
+</body>
+</html>
